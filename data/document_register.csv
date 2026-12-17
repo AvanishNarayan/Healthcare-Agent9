@@ -1,0 +1,22 @@
+document_id,title,owner,version,effective_date,status,allowed_roles,source_file
+SOP-001,Hand Hygiene,Infection Control Team,3,2025-03-01,current,all,SOP-001_hand-hygiene_v3.md
+SOP-002,Needle-stick and Sharps Injury Management,Infection Control Team,1,2023-04-01,superseded,all,SOP-002_needle-stick-and-sharps-injury-management_v1.md
+SOP-002,Needle-stick and Sharps Injury Management,Infection Control Team,2,2025-09-01,current,all,SOP-002_needle-stick-and-sharps-injury-management_v2.md
+SOP-003,Biomedical Waste Segregation,Housekeeping and Environmental Services,2,2025-01-15,current,all,SOP-003_biomedical-waste-segregation_v2.md
+SOP-004,Patient Identification,Quality and Patient Safety,4,2025-05-10,current,all,SOP-004_patient-identification_v4.md
+SOP-005,Fire Evacuation,Facilities and Safety Officer,3,2024-11-20,current,all,SOP-005_fire-evacuation_v3.md
+SOP-006,Medication Storage and Refrigerator Temperature,Pharmacy Department,2,2025-02-05,current,nursing;doctors,SOP-006_medication-storage-and-refrigerator-temperature_v2.md
+SOP-007,Downtime Procedure for Hospital Information System Outage,IT Service Desk,1,2025-07-01,current,all,SOP-007_downtime-procedure-for-hospital-information-system-outage_v1.md
+SOP-008,Visitor Policy,Patient Services,2,2025-04-01,current,all,SOP-008_visitor-policy_v2.md
+SOP-009,Ward Visiting Guidelines,Nursing Administration,1,2025-06-15,current,all,SOP-009_ward-visiting-guidelines_v1.md
+SOP-010,Isolation Precautions,Infection Control Team,3,2025-08-12,current,nursing;doctors,SOP-010_isolation-precautions_v3.md
+SOP-011,Spill Management,Housekeeping and Environmental Services,2,2024-09-30,current,all,SOP-011_spill-management_v2.md
+SOP-012,Nursing and Doctor Shift Handover,Nursing Administration,2,2025-03-20,current,nursing;doctors,SOP-012_nursing-and-doctor-shift-handover_v2.md
+SOP-013,Code Blue Cardiac Arrest Response,Resuscitation Committee,5,2025-10-01,current,all,SOP-013_code-blue-cardiac-arrest-response_v5.md
+SOP-014,Fall Prevention,Nursing Administration,2,2025-02-25,current,nursing,SOP-014_fall-prevention_v2.md
+SOP-015,Linen and Laundry Handling,Housekeeping and Environmental Services,1,2025-05-01,current,all,SOP-015_linen-and-laundry-handling_v1.md
+SOP-016,Staff Disciplinary Procedure,Human Resources,3,2025-01-10,current,hr;management,SOP-016_staff-disciplinary-procedure_v3.md
+SOP-017,Security Access Control and CCTV Review,Security Department,2,2025-06-30,current,security;management,SOP-017_security-access-control-and-cctv-review_v2.md
+SOP-018,Telehealth Consultation,Medical Director's Office,0.3,2026-03-01,draft,doctors;management,SOP-018_telehealth-consultation_v0.3.md
+SOP-019,Information Security Basics for Staff,IT Security,1,2025-09-15,current,all,SOP-019_information-security-basics-for-staff_v1.md
+SOP-020,Patient Complaint Handling,Patient Services,2,2025-08-01,current,all,SOP-020_patient-complaint-handling_v2.md
