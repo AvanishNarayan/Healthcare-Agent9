@@ -1,0 +1,55 @@
+# DRAFT manifest. Replace or adapt to the platform's manifest format.
+id: agent-09-policy-assistant
+name: Policy and SOP assistant
+version: 0.1.0
+tier: A
+description: >
+  Answers staff questions from approved, current hospital policies and SOPs,
+  with citations. Abstains when evidence is weak or documents conflict.
+owner: TBD
+status: development
+
+entrypoint:
+  type: http
+  module: agent_09_policy_assistant.api:app
+  health: /health
+  ask: POST /ask
+
+identity:
+  user_id_header: X-User-Id
+  role_header: X-User-Role
+  note: Headers must be set by the platform gateway. Never trust end-user input.
+
+roles: [staff, nursing, doctors, security, hr, management]
+
+data:
+  stores: [postgres+pgvector]
+  contains_patient_data: false
+  personal_data_in_audit_log: question text (may contain personal details)
+  audit_retention: TBD by client policy
+
+models:
+  chat: OpenAI-compatible chat endpoint (vLLM in production)
+  embeddings: OpenAI-compatible embeddings endpoint (768 dimensions in development)
+
+config_env:
+  - DATABASE_URL
+  - LLM_BASE_URL
+  - CHAT_MODEL
+  - OLLAMA_URL
+  - EMBED_MODEL
+  - MIN_SIMILARITY
+  - CONFLICT_GUARD
+
+human_oversight: >
+  Every answer shows its source document, version and owner so staff can verify
+  it. Every question is written to the audit log.
+
+evaluation:
+  tests: tests/
+  golden_set: TBD
+  targets: see AGENT_CARD.md
+
+regulatory:
+  device_software: not intended for diagnosis or patient-specific advice
+  laws_to_check: [DPDP Act and Rules, IT Act and SPDI Rules, CERT-In directions]
