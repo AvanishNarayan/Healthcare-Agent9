@@ -12,12 +12,19 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
 DATABASE_URL = os.environ["DATABASE_URL"]
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-EMBED_MODEL = os.environ.get("EMBED_MODEL", "nomic-embed-text")
-EMBED_DIM = 768
 
-SOP_DIR = ROOT / "data" / "sample_sops"
-REGISTER = ROOT / "data" / "document_register.csv"
+# Any OpenAI-compatible embeddings endpoint: Ollama in development, vLLM in production.
+EMBED_BASE_URL = os.environ.get("EMBED_BASE_URL", "http://localhost:11434/v1")
+EMBED_API_KEY = os.environ.get("EMBED_API_KEY", "ollama")
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "nomic-embed-text")
+EMBED_DIM = int(os.environ.get("EMBED_DIM", "768"))  # must match db/schema.sql
+# nomic-embed-text needs these prefixes. Models such as BGE-M3 need none: set both to empty.
+EMBED_DOC_PREFIX = os.environ.get("EMBED_DOC_PREFIX", "search_document: ")
+EMBED_QUERY_PREFIX = os.environ.get("EMBED_QUERY_PREFIX", "search_query: ")
+
+DATA_DIR = Path(os.environ.get("DATA_DIR", str(ROOT / "data")))
+SOP_DIR = DATA_DIR / "sample_sops"
+REGISTER = DATA_DIR / "document_register.csv"
 
 
 def split_sections(text: str) -> list[tuple[str, str]]:
@@ -41,15 +48,20 @@ def split_sections(text: str) -> list[tuple[str, str]]:
 
 def embed(texts: list[str]) -> list[list[float]]:
     response = httpx.post(
-        f"{OLLAMA_URL}/api/embed",
+        f"{EMBED_BASE_URL}/embeddings",
+        headers={"Authorization": f"Bearer {EMBED_API_KEY}"},
         json={"model": EMBED_MODEL, "input": texts},
         timeout=300,
     )
     response.raise_for_status()
-    vectors = response.json()["embeddings"]
+    items = sorted(response.json()["data"], key=lambda d: d.get("index", 0))
+    vectors = [d["embedding"] for d in items]
     for v in vectors:
         if len(v) != EMBED_DIM:
-            raise ValueError(f"Expected {EMBED_DIM} dimensions, got {len(v)}")
+            raise ValueError(
+                f"Expected {EMBED_DIM} dimensions, got {len(v)}. "
+                "Set EMBED_DIM and the vector size in db/schema.sql to match the model."
+            )
     return vectors
 
 
@@ -59,9 +71,9 @@ def vector_literal(v: list[float]) -> str:
 
 def main() -> None:
     try:
-        httpx.get(OLLAMA_URL, timeout=5)
+        httpx.get(EMBED_BASE_URL, timeout=5)
     except Exception:
-        print("Cannot reach Ollama at", OLLAMA_URL)
+        print("Cannot reach the embeddings service at", EMBED_BASE_URL)
         print("Open Ollama from the Start menu and try again.")
         sys.exit(1)
 
@@ -94,7 +106,7 @@ def main() -> None:
                 doc_pk = cur.fetchone()[0]
 
                 inputs = [
-                    f"search_document: {row['title']}. {t}. {c}" for t, c in sections
+                    f"{EMBED_DOC_PREFIX}{row['title']}. {t}. {c}" for t, c in sections
                 ]
                 vectors = embed(inputs)
                 for (t, c), v in zip(sections, vectors):

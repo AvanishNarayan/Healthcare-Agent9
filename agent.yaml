@@ -36,10 +36,15 @@ config_env:
   - DATABASE_URL
   - LLM_BASE_URL
   - CHAT_MODEL
-  - OLLAMA_URL
+  - EMBED_BASE_URL
+  - EMBED_API_KEY
   - EMBED_MODEL
+  - EMBED_DIM
+  - EMBED_DOC_PREFIX
+  - EMBED_QUERY_PREFIX
   - MIN_SIMILARITY
   - CONFLICT_GUARD
+  - DATA_DIR
 
 human_oversight: >
   Every answer shows its source document, version and owner so staff can verify

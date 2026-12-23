@@ -9,7 +9,12 @@ from dataclasses import dataclass
 
 import psycopg
 
-from agent_09_policy_assistant.ingest import DATABASE_URL, embed, vector_literal
+from agent_09_policy_assistant.ingest import (
+    DATABASE_URL,
+    EMBED_QUERY_PREFIX,
+    embed,
+    vector_literal,
+)
 
 # Only current documents, and only documents this role may read.
 ACCESS_FILTER = """
@@ -34,7 +39,7 @@ class SearchHit:
 
 
 def _vector_ranked(cur, query: str, role: str, limit: int):
-    query_vector = embed([f"search_query: {query}"])[0]
+    query_vector = embed([f"{EMBED_QUERY_PREFIX}{query}"])[0]
     cur.execute(
         f"""
         SELECT c.id, 1 - (c.embedding <=> %(vec)s::vector) AS similarity
