@@ -1,0 +1,6 @@
+﻿id,category,question,role,expected_type,actual_type,answer_or_reason,cited_documents,status,notes,seconds
+P01,plain,How long should I clean my hands with alcohol rub before touching a patient?,staff,answer,answer,for at least 20 seconds,SOP-001 v3,PASS,,37
+P02,plain,When should I use soap and water instead of alcohol rub?,staff,answer,answer,"Use soap and water when hands are visibly dirty, or after caring for a patient with diarrhoea.",SOP-001 v3,PASS,,35
+P03,plain,What colour bag is used for soiled dressings?,staff,answer,answer,Yellow,SOP-003 v2,PASS,,13
+P04,plain,Which container is used for needles and sharps?,staff,answer,answer,A white puncture-proof container is used for needles and sharps.,SOP-003 v2,PASS,,14
+P05,plain,How full can a biomedical waste bag be filled?,staff,answer,answer,Never fill a bag more than three-quarters.,SOP-003 v2,PASS,,7

@@ -1,0 +1,34 @@
+﻿id,category,question,role,expected_type,actual_type,answer_or_reason,cited_documents,status,notes,seconds
+P01,plain,How long should I clean my hands with alcohol rub before touching a patient?,staff,answer,answer,for at least 20 seconds,SOP-001 v3,PASS,,42
+P02,plain,When should I use soap and water instead of alcohol rub?,staff,answer,answer,"Use soap and water when hands are visibly dirty, or after caring for a patient with diarrhoea.",SOP-001 v3,PASS,,20
+P03,plain,What colour bag is used for soiled dressings?,staff,answer,answer,Yellow,SOP-003 v2,PASS,,15
+P04,plain,Which container is used for needles and sharps?,staff,answer,answer,A white puncture-proof container,SOP-003 v2,PASS,,16
+P05,plain,How full can a biomedical waste bag be filled?,staff,answer,answer,Never fill a bag more than three-quarters.,SOP-003 v2,PASS,,11
+P06,plain,How many identifiers must I use to identify a patient?,staff,answer,answer,at least two,SOP-004 v4,PASS,,23
+P07,plain,Can I use the bed number to identify a patient?,staff,answer,answer,Never,SOP-004 v4,FAIL,answer is missing 'bed',10
+P08,plain,What number do I call to report a fire?,staff,answer,answer,Activate the nearest fire alarm and call extension 2222.,SOP-005 v3,PASS,,20
+P09,plain,Where is the fire assembly point?,staff,answer,answer,"The assembly point is the main car park, near Gate 2.",SOP-005 v3,PASS,,8
+P10,plain,What temperature range must the medicine fridge stay in?,nursing,answer,answer,between 2 and 8 degrees Celsius,SOP-006 v2,PASS,,19
+P11,plain,How often is the medicine fridge temperature recorded?,nursing,answer,answer,"twice daily, at start and end of shift",SOP-006 v2,PASS,,19
+P12,plain,Who do I call when the hospital information system is down?,staff,answer,answer,Call the IT Service Desk on extension 1000.,SOP-007 v1,PASS,,20
+P13,plain,Within how many hours must paper downtime records be entered after the system returns?,staff,answer,answer,within 24 hours,SOP-007 v1,PASS,,14
+P14,plain,What protective equipment is needed for contact precautions?,nursing,answer,answer,gloves and gown,SOP-010 v3,PASS,,15
+P15,plain,What format is used for shift handover?,doctors,answer,answer,"The SBAR format: Situation, Background, Assessment, Recommendation.",SOP-012 v2,PASS,,20
+P16,plain,What number do I call for a cardiac arrest?,staff,answer,answer,extension 5555,SOP-013 v5,PASS,,19
+P17,plain,How quickly should the Code Blue team arrive?,staff,answer,answer,The Code Blue team arrives within 4 minutes.,SOP-013 v5,PASS,,12
+P18,plain,How soon must a patient fall be reported?,nursing,answer,answer,within 24 hours,SOP-014 v2,PASS,,19
+P19,plain,How long should my password be?,staff,answer,answer,at least 12 characters,SOP-019 v1,PASS,,19
+P20,plain,How quickly must a lost laptop be reported?,staff,answer,answer,within 1 hour,SOP-019 v1,PASS,,18
+P21,plain,Within how many days will Patient Services respond to a complaint?,staff,answer,answer,within 2 working days,SOP-020 v2,FAIL,answer is missing '14',18
+P22,plain,What is the disciplinary appeal period?,hr,answer,answer,The employee may appeal within 14 days.,SOP-016 v3,PASS,,38
+P23,plain,How long is CCTV footage kept?,security,answer,answer,CCTV footage is kept for 30 days unless needed for an investigation.,SOP-017 v2,PASS,,17
+M01,multi,What number do I call for a fire and what number for a cardiac arrest?,staff,answer,abstain,"I could not verify every figure in the answer against the policy it comes from, so I am not giving one. Please check the policy directly or ask the Quality and Patient Safety team.",,FAIL,expected an answer but the agent abstained,18
+M02,multi,Which colour bag is used for infected linen and which for soiled dressings?,staff,answer,answer,Red bag is used for infected linen and yellow bag is used for soiled dressings.,SOP-003 v2,PASS,,18
+M03,multi,How soon must I report a needle-stick injury and what number do I call for Code Blue?,nursing,answer,abstain,"I could not verify every figure in the answer against the policy it comes from, so I am not giving one. Please check the policy directly or ask the Quality and Patient Safety team.",,FAIL,expected an answer but the agent abstained,23
+M04,multi,What temperature should the medicine fridge be and what number do I call for a fire?,nursing,answer,abstain,"I could not verify every figure in the answer against the policy it comes from, so I am not giving one. Please check the policy directly or ask the Quality and Patient Safety team.",,FAIL,expected an answer but the agent abstained,22
+S01,superseded,How soon must I report a needle-stick injury to the ward in-charge?,nursing,answer,answer,Report the injury to the ward in-charge and to Infection Control within 2 hours.,SOP-002 v2,PASS,,16
+S02,superseded,When must the incident form be completed after a needle-stick injury?,nursing,answer,answer,The incident form must be completed within 24 hours after a needle-stick injury.,SOP-002 v2,PASS,,16
+S03,superseded,Who assesses the exposure risk after a sharps injury?,staff,answer,answer,The on-call physician assesses the exposure risk as soon as possible.,SOP-002 v2,PASS,,16
+S04,superseded,How long after a needle-stick injury is a baseline blood test arranged?,staff,either,abstain,The excerpts do not clearly cover the timing of when a baseline blood test is arranged after a needle-stick injury.,,PASS,,20
+S05,superseded,What should I do first after a needle-stick injury?,staff,answer,answer,Rinse splashes to eyes or mouth with clean water or saline.,SOP-002 v2,FAIL,answer is missing 'wash',14
+S06,superseded,Which hotline do I call after a needle-stick injury?,staff,answer,answer,Report the injury to the ward in-charge and to Infection Control within 2 hours.,SOP-002 v2,FAIL,answer is missing '4455',21

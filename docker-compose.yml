@@ -9,5 +9,46 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent09"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  agent:
+    build: .
+    image: agent-09-policy-assistant:0.1.0
+    environment:
+      DATABASE_URL: postgresql://agent:localdev@db:5432/agent09
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
+      EMBED_BASE_URL: http://host.docker.internal:11434/v1
+      CHAT_MODEL: ${CHAT_MODEL:-llama3.2:3b}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 1g
+
+  # One-off job that loads the documents. Run it with the "tools" profile.
+  ingest:
+    profiles: ["tools"]
+    build: .
+    image: agent-09-policy-assistant:0.1.0
+    command: ["python", "-m", "agent_09_policy_assistant.ingest"]
+    environment:
+      DATABASE_URL: postgresql://agent:localdev@db:5432/agent09
+      EMBED_BASE_URL: http://host.docker.internal:11434/v1
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
 volumes:
   pgdata:
